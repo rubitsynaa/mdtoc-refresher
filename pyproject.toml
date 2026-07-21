@@ -1,0 +1,11 @@
+[project]
+name = "mdtoc-refresher"
+version = "0.1.0"
+description = "Refresh the table of contents block in markdown files."
+authors = [{ name = "Cole Brooks" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+mdtoc = "mdtoc.cli:main"
