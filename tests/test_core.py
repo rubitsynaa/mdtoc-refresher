@@ -98,6 +98,16 @@ class RefreshTest(unittest.TestCase):
             refresh("# Demo\n")
 
 
+class MarkerTest(unittest.TestCase):
+    def test_empty_document(self):
+        doc = f"{START_MARKER}\n{END_MARKER}\n"
+        self.assertEqual(refresh(doc), f"{START_MARKER}\n{END_MARKER}\n")
+
+    def test_unclosed_pair(self):
+        with self.assertRaises(MissingMarkersError):
+            refresh(f"# Demo\n\n{START_MARKER}\n- [Demo](#demo)\n")
+
+
 class PlanTest(unittest.TestCase):
     def test_reports_stale_file(self):
         with tempfile.TemporaryDirectory() as tmp:
